@@ -125,6 +125,27 @@ class YourAdminModel(HistoryAdmin):
 
 ```
 
+Logging is based on django signals, but bulk create and bulk updates do not fire of a signal due them bypassing the ORM,
+or they would be too costly, so in order to log bulk changes we are introducing an LoggingManager which is just a  override to the models.Manager, so in order to log bulk model chages you need to use the LoggingManager as:
+
+```python
+from models_logging.managers import LoggingManager
+
+class MyModel(models.Model):
+    # rest of your fields
+    objects = LoggingManager()
+
+```
+
+also add the models you want to bulk change log in settings.py, like:
+
+```python
+BULK_LOGGING_MODELS = (
+    'app.ClassName',    # logging only for this model
+    'another_app'     # logging of all models in this app
+)
+```
+
 You can implement your own JSONEncoder and set path to it in django settings
 
 ```python
