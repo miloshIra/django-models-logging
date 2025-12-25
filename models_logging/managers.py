@@ -58,3 +58,6 @@ class LoggingManager(models.Manager):
                             change.save()
 
         return result
+
+
+## TODO Milosh: Add a customizable bulk size limit for logs.
